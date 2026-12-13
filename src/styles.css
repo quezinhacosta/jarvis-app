@@ -1,3 +1,217 @@
-/* You can add global styles to this file, and also import other style files */
-
 @import 'tailwindcss';
+
+@theme {
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-script: 'Pinyon Script', cursive;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+  --color-paper-cream: #F7F3EB;
+  --color-paper-warm: #EFECE6;
+  --color-ink-charcoal: #1C1917;
+  --color-ink-secondary: #57534E;
+  --color-ink-solar: #FFFDF9;
+  --color-solar-magenta: #FF2D95;
+  --color-solar-orange: #FF6F20;
+  --color-solar-amber: #E86A24;
+  --color-solar-yellow: #FFEA00;
+  --color-solar-gold: #FFB800;
+  --color-solar-star: #E88D2A;
+  --color-coral-soft: #FF6B5B;
+  --color-sky-atmospheric: #B8D8E8;
+  --color-sage-atmospheric: #D9E8C4;
+}
+
+:root {
+  --paper-cream: #F7F3EB;
+  --paper-warm: #EFECE6;
+  --glass-cream: rgba(255, 252, 245, 0.72);
+  --glass-cream-strong: rgba(255, 252, 245, 0.88);
+  --glass-border: rgba(28, 25, 23, 0.08);
+  --glass-border-strong: rgba(28, 25, 23, 0.14);
+
+  --ink-charcoal: #1C1917;
+  --ink-secondary: #57534E;
+  --ink-on-solar: #FFFDF9;
+
+  --solar-magenta: #FF2D95;
+  --solar-orange: #FF6F20;
+  --solar-amber-deep: #E86A24;
+  --solar-yellow: #FFEA00;
+  --solar-gold: #FFB800;
+  --solar-star: #E88D2A;
+
+  --coral-soft: #FF6B5B;
+  --sky-atmospheric: #B8D8E8;
+  --sage-atmospheric: #D9E8C4;
+
+  --ambient-orb-primary: radial-gradient(
+    circle at 30% 30%,
+    rgba(255, 111, 32, 0.34),
+    rgba(255, 45, 149, 0.18) 45%,
+    transparent 72%
+  );
+  --ambient-orb-secondary: radial-gradient(
+    circle at 65% 40%,
+    rgba(255, 234, 0, 0.28),
+    rgba(255, 184, 0, 0.14) 48%,
+    transparent 74%
+  );
+  --ambient-orb-tertiary: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 107, 91, 0.18),
+    rgba(184, 216, 232, 0.16) 55%,
+    transparent 76%
+  );
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-focus-mode='calm'] {
+  --ambient-orb-primary: radial-gradient(
+    circle at 35% 35%,
+    rgba(184, 216, 232, 0.42),
+    rgba(217, 232, 196, 0.24) 50%,
+    transparent 75%
+  );
+  --ambient-orb-secondary: radial-gradient(
+    circle at 65% 45%,
+    rgba(217, 232, 196, 0.36),
+    rgba(255, 184, 0, 0.08) 52%,
+    transparent 76%
+  );
+  --ambient-orb-tertiary: radial-gradient(
+    circle at 50% 50%,
+    rgba(184, 216, 232, 0.28),
+    transparent 72%
+  );
+}
+
+html,
+body {
+  min-height: 100%;
+  background-color: var(--paper-cream);
+  color: var(--ink-charcoal);
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  overflow-x: hidden;
+}
+
+.editorial-paper-base {
+  background: linear-gradient(155deg, var(--paper-cream) 0%, var(--paper-warm) 100%);
+}
+
+.editorial-glass {
+  background: var(--glass-cream);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+}
+
+.editorial-glass-strong {
+  background: var(--glass-cream-strong);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+.solar-cta-gradient {
+  background: linear-gradient(
+    118deg,
+    var(--solar-magenta) 0%,
+    var(--solar-orange) 46%,
+    var(--solar-gold) 82%,
+    var(--solar-yellow) 100%
+  );
+  background-size: 180% 180%;
+  color: var(--ink-on-solar);
+  text-shadow: 0 1px 12px rgba(28, 25, 23, 0.24);
+  animation: solarMeshShift 9s ease infinite;
+}
+
+.solar-cta-gradient:hover:not(:disabled) {
+  filter: saturate(1.06) brightness(1.02);
+  box-shadow:
+    0 14px 32px -10px rgba(255, 111, 32, 0.48),
+    0 6px 16px -6px rgba(255, 45, 149, 0.28);
+}
+
+.solar-text-shadow {
+  text-shadow: 0 2px 18px rgba(28, 25, 23, 0.22);
+}
+
+.editorial-border-gradient {
+  position: relative;
+  background: linear-gradient(var(--paper-cream), var(--paper-cream)) padding-box,
+    linear-gradient(125deg, var(--solar-magenta), var(--solar-orange), var(--solar-gold)) border-box;
+  border: 1.5px solid transparent;
+}
+
+.editorial-shimmer {
+  background: linear-gradient(
+    105deg,
+    rgba(239, 236, 230, 0.85) 20%,
+    rgba(255, 224, 156, 0.55) 48%,
+    rgba(239, 236, 230, 0.85) 76%
+  );
+  background-size: 220% 100%;
+  animation: creamShimmer 1.9s var(--ease-editorial) infinite;
+}
+
+.animate-editorial-enter {
+  animation: jarvisFadeUp 520ms var(--ease-editorial) both;
+}
+
+.animate-orb-float {
+  animation: orbFloat 16s ease-in-out infinite;
+}
+
+@keyframes solarMeshShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes creamShimmer {
+  0% {
+    background-position: 140% 0;
+  }
+  100% {
+    background-position: -80% 0;
+  }
+}
+
+@keyframes jarvisFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes orbFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -18px, 0) scale(1.04);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .solar-cta-gradient,
+  .editorial-shimmer,
+  .animate-editorial-enter,
+  .animate-orb-float {
+    animation: none;
+  }
+}
